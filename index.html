@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Essenza —  Candele decorative, wax melts e bomboniere</title>
-<meta name="description" content="Essenza:  candele decorative, wax melts e bomboniere profumate create con cura. Scopri le collezioni e scrivici per ordinare.">
+<title>Essenza —  Candele decorative, tarts profumate e bomboniere</title>
+<meta name="description" content="Essenza:  candele decorative, tarts profumate e bomboniere profumate create con cura. Scopri le collezioni e scrivici per ordinare.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Questrial&display=swap" rel="stylesheet">
@@ -1606,7 +1606,7 @@ const CFG = {
   labels: true,
   // URL della web app Google Apps Script delle scorte (vedi scorte-google-sheet.gs). Vuoto = usa i numeri scritti in PRODUCTS.
   stockApi: 'https://script.google.com/macros/s/AKfycbxJpWVKmKTjWGelT25XS8FurFCRBodMPb0Urjq7evqtrjOGT1BJHOkK9sHIupOXmLgssQ/exec',
-  // Link al video tutorial sulla pulizia dello scaldacera (pagina Wax melts). Vuoto = il link non compare.
+  // Link al video tutorial sulla pulizia dello scaldacera (pagina Tarts profumate). Vuoto = il link non compare.
   waxVideo: ''
 };
 
@@ -1641,7 +1641,7 @@ const CATS = {
     ]
   },
   wax: {
-    name: 'Wax melts',
+    name: 'Tarts profumate',
     intro: 'Piccole chicche di cera profumata da sciogliere nel tuo bruciaessenze, per avvolgere ogni ambiente con la fragranza che ami.',
     groups: [
       { id: 'rituali', name: 'I Rituali Essenza', desc: 'Quattro fragranze, quattro momenti della giornata, un piccolo rituale da dedicare a te. Lasciati accompagnare dalle profumazioni Essenza e trasforma ogni momento in una pausa tutta tua.' },
@@ -1968,7 +1968,7 @@ ${REVIEWS.length ? `<section class="sec alt"><div class="wrap center">
 function Shop(cat, g) {
   cat = CATS[cat] && !CATS[cat].hidden ? cat : 'tutti';
   return `
-<div class="wrap pagehead"><h1>Collezioni</h1><p class="lead">Candele decorative, wax melts, oggetti di design e bomboniere.</p></div>
+<div class="wrap pagehead"><h1>Collezioni</h1><p class="lead">Candele decorative, tarts profumate, oggetti di design e bomboniere.</p></div>
 <div class="wrap pagebody">
   ${shopChips(cat)}
   <div id="shopbody">${shopBody(cat, g)}</div>
@@ -2093,14 +2093,14 @@ ${tablets.length ? `<div class="opt"><b>Fragranze</b>${tablets.map((chosen, i) =
 
 function Wax() {
   return `
-<div class="wrap pagehead"><h1>Wax melts</h1></div>
+<div class="wrap pagehead"><h1>Tarts profumate</h1></div>
 
 <section class="sec" style="padding-top:0"><div class="wrap split">
-  ${media({src:'./images/wax-melts-categoria.jpeg', art:'melts', tone:2, ratio:'4/5', alt:'Wax melts', loading:'eager'})}
+  ${media({src:'./images/wax-melts-categoria.jpeg', art:'melts', tone:2, ratio:'4/5', alt:'Tarts profumate', loading:'eager'})}
   <div class="stack">
     <p class="lead">Un momento per te.</p>
     <p>Scegli la fragranza che più ti rappresenta, inseriscila nel tuo scaldacera e lascia che il profumo faccia il resto.</p>
-    <p>Le wax melts sono il modo più semplice per cambiare atmosfera ogni volta che ne hai voglia.</p>
+    <p>Le tarts profumate sono il modo più semplice per cambiare atmosfera ogni volta che ne hai voglia.</p>
     <p>Vuoi provarle? <a href="#/prodotto/melts-classiche">Scopri i Rituali Essenza</a> per cominciare.</p>
   </div>
 </div></section>
@@ -2108,7 +2108,7 @@ function Wax() {
 <section class="sec alt"><div class="wrap narrow center stack">
   <h2>Come nasce l’idea?</h2>
   <p class="lead">Amavo il profumo delle candele, quella sensazione di calore e familiarità che sanno regalare. Desideravo, però, un modo diverso di vivere quell’esperienza, con la libertà di cambiare fragranza ogni volta che ne avessi voglia.</p>
-  <p>Ho iniziato a sperimentare con cere e fragranze, dando vita alle wax melts: piccole cialde di cera profumata senza stoppino, pensate per diffondere nell’ambiente le fragranze che ami.</p>
+  <p>Ho iniziato a sperimentare con cere e fragranze, dando vita alle tarts profumate: piccole cialde di cera profumata senza stoppino, pensate per diffondere nell’ambiente le fragranze che ami.</p>
   <p class="muted">Un modo diverso di vivere il piacere di una candela profumata, con la libertà di cambiare fragranza ogni volta che vuoi e creare l’atmosfera perfetta per ogni tuo momento.</p>
 </div></section>
 
@@ -2116,16 +2116,16 @@ function Wax() {
   <h2>Come si usano?</h2>
   ${steps([
     ['Scegli la fragranza', 'Scegli il profumo che preferisci.'],
-    ['Inserisci la wax melt', 'Posizionala nella vaschetta del tuo scaldacera.'],
+    ['Inserisci la tart', 'Posizionala nella vaschetta del tuo scaldacera.'],
     ['Lascia diffondere il profumo', 'Il calore scioglie la cera e diffonde la fragranza nell’ambiente.'],
     ['Cambia fragranza', 'Quando il profumo si esaurisce, lascia raffreddare la cera e rimuovila seguendo le istruzioni dello scaldacera.']
   ], 'scroll')}
 </div></section>
 
 <section class="sec alt"><div class="wrap">
-  <h2>Le nostre wax melts</h2>
+  <h2>Le nostre tarts profumate</h2>
   <div class="pgrid-list" style="margin-top:34px">${catGrid('wax')}</div>
-  <div class="actions"><a class="btn solid" href="#/shop/wax">Scopri tutte le wax melts</a></div>
+  <div class="actions"><a class="btn solid" href="#/shop/wax">Scopri tutte le tarts profumate</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap narrow">
@@ -2134,7 +2134,7 @@ function Wax() {
   <details><summary>Quanti cubetti devo usare?</summary><p>Comincia con uno o due cubetti: in una stanza piccola basta meno, in un ambiente ampio puoi aumentare.</p></details>
   <details><summary>Come le conservo?</summary><p>In un luogo fresco e asciutto, lontano dalla luce diretta e da fonti di calore, nella loro confezione chiusa.</p></details>
   <details><summary>Come cambio fragranza?</summary><p>Quando il profumo si affievolisce, lascia raffreddare e solidificare la cera, poi rimuovila dallo scaldacera e inserisci una nuova fragranza.</p></details>
-  <details><summary>Serve uno scaldacera?</summary><p>Sì, le wax melts si usano con uno scaldacera, elettrico o a tealight. Scrivici se vuoi un consiglio su quale scegliere.</p></details>
+  <details><summary>Serve uno scaldacera?</summary><p>Sì, le tarts profumate si usano con uno scaldacera, elettrico o a tealight. Scrivici se vuoi un consiglio su quale scegliere.</p></details>
   ${CFG.waxVideo ? `<p style="margin-top:26px"><a href="${esc(CFG.waxVideo)}" target="_blank" rel="noopener">Prenditi cura del tuo brucia essenza →</a></p>` : ''}
 </div></section>
 
@@ -2256,7 +2256,7 @@ function Contact() {
 const NAV = [
   ['home', 'Home', '#/'],
   ['shop', 'Shop', '#/shop'],
-  ['wax', 'Wax melts', '#/wax-melts'],
+  ['wax', 'Tarts profumate', '#/wax-melts'],
   ['bomb', 'Bomboniere', '#/bomboniere'],
   ['about', 'Chi siamo', '#/chi-siamo'],
   ['contatti', 'Contatti', '#/contatti']
@@ -2284,9 +2284,9 @@ function buildChrome() {
 }
 
 const TITLES = {
-  home: 'Essenza — Candele, wax melts e bomboniere',
+  home: 'Essenza — Candele, tarts profumate e bomboniere',
   shop: 'Collezioni — Essenza',
-  wax: 'Wax melts — Essenza',
+  wax: 'Tarts profumate — Essenza',
   bomb: 'Bomboniere — Essenza',
   about: 'Chi siamo — Essenza',
   contatti: 'Contatti — Essenza'
