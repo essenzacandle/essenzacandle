@@ -1787,6 +1787,8 @@ const PRODUCTS = [
     tone: 2,
     imgs: ['images/rituali.jpeg'],
     name: 'I rituali di Essenza',
+    // Non ancora in vendita: prezzi e scelta delle tavolette restano pronti, ma il sito mostra "Presto in arrivo". Togliere "soon" per aprire gli ordini.
+    soon: true,
     // Un formato per numero di tavolette: per ognuna si sceglie la fragranza.
     fragrances: 'all',
     custom: '',
@@ -1853,6 +1855,7 @@ function media({src, art='candle', tone=1, ratio='4/5', label='Foto', alt='', cl
 }
 const priceOf = p => {
   if (p.quote) return '';
+  if (p.soon) return 'Presto in arrivo';
   const ps = p.variants.map(v => v.price).filter(v => v != null);
   if (!ps.length) return 'Prossimamente';
   return (new Set(ps).size > 1 ? 'da ' : '') + eur(Math.min(...ps));
@@ -2071,22 +2074,22 @@ function Buy(p) {
   return `
 <span class="cat">${CATS[p.cat].name}</span>
 <h1>${p.name}</h1>
-<div class="price">${currentPrice != null ? eur(currentPrice) : 'Preventivo su richiesta'}</div>
+<div class="price">${p.soon ? 'Presto in arrivo' : currentPrice != null ? eur(currentPrice) : 'Preventivo su richiesta'}</div>
 ${p.stock ? `<p class="stock">${stockLabel(p)}${p.onePerPerson && !soldOut(p) ? ` · massimo ${p.masc ? 'uno' : 'una'} per persona` : ''}</p>` : ''}
 ${p.desc ? `<p>${p.desc}</p>` : ''}
-${p.variants.length > 1 ? `<div class="opt"><b>Formato</b><div class="chips">${p.variants.map((x,i) => `<button class="chip ${i===sel.v?'on':''}" data-var="${i}">${x.label}</button>`).join('')}</div></div>` : ''}
-${quantityConfigForProduct ? `<div class="opt"><b>Quantità</b><input type="number" min="${quantityConfigForProduct.min}" max="${quantityConfigForProduct.max}" step="1" value="${quantity}" data-qty aria-label="Quantità di pezzi"><small class="qty-price" data-qty-price>Prezzo: ${eur(currentPrice)}</small></div>` : ''}
-${tablets.length ? `<div class="opt"><b>Fragranze</b>${tablets.map((chosen, i) => `<label>Tavoletta ${i + 1}<select data-tablet="${i}">${FRAGRANCES.map(f => `<option value="${f.id}"${f === chosen ? ' selected' : ''}>${f.name}</option>`).join('')}</select></label>`).join('')}
+${p.variants.length > 1 && !p.soon ? `<div class="opt"><b>Formato</b><div class="chips">${p.variants.map((x,i) => `<button class="chip ${i===sel.v?'on':''}" data-var="${i}">${x.label}</button>`).join('')}</div></div>` : ''}
+${quantityConfigForProduct && !p.soon ? `<div class="opt"><b>Quantità</b><input type="number" min="${quantityConfigForProduct.min}" max="${quantityConfigForProduct.max}" step="1" value="${quantity}" data-qty aria-label="Quantità di pezzi"><small class="qty-price" data-qty-price>Prezzo: ${eur(currentPrice)}</small></div>` : ''}
+${p.soon && tablets.length ? `<div class="opt"><b>Fragranze</b>${FRAGRANCES.map(f => `<p class="frdesc"><b>${f.name}</b><br>${f.desc}</p>`).join('')}</div>` : tablets.length ? `<div class="opt"><b>Fragranze</b>${tablets.map((chosen, i) => `<label>Tavoletta ${i + 1}<select data-tablet="${i}">${FRAGRANCES.map(f => `<option value="${f.id}"${f === chosen ? ' selected' : ''}>${f.name}</option>`).join('')}</select></label>`).join('')}
   ${[...new Set(tablets)].map(f => `<p class="frdesc"><b>${f.title}</b><br>${f.desc}</p>`).join('')}</div>` : ''}
 <dl class="spec">
-  ${p.variants.length > 1 ? `<dt>Formato</dt><dd>${v.label}</dd>` : ''}
+  ${p.variants.length > 1 && !p.soon ? `<dt>Formato</dt><dd>${v.label}</dd>` : ''}
   ${v.dimensions ? `<dt>Dimensioni</dt><dd>${v.dimensions}</dd>` : ''}
   ${v.weight ? `<dt>Peso netto</dt><dd>${v.weight}</dd>` : ''}
   ${p.contents ? `<dt>Contiene</dt><dd><ul class="spec-list">${p.contents.map(c => `<li>${c}</li>`).join('')}</ul></dd>` : ''}
   ${p.custom ? `<dt>Personalizzazione</dt><dd>${p.custom}</dd>` : ''}
 </dl>
 <div class="buyrow">
-  ${soldOut(p) ? `<button class="btn solid block" type="button" disabled>${soldOutText(p)}</button>` : externalWA(msg, quote ? 'Richiedi un preventivo' : 'Ordina su WhatsApp', 'btn solid block js-order-wa')}
+  ${p.soon ? `<button class="btn solid block" type="button" disabled>Presto in arrivo</button>` : soldOut(p) ? `<button class="btn solid block" type="button" disabled>${soldOutText(p)}</button>` : externalWA(msg, quote ? 'Richiedi un preventivo' : 'Ordina su WhatsApp', 'btn solid block js-order-wa')}
   <a class="btn block" href="#/contatti">Chiedi informazioni</a>
 </div>`;
 }
